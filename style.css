@@ -1,0 +1,166 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.editor-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.image-workspace {
+  flex: 3;
+  min-width: 400px;
+}
+
+.controls {
+  flex: 1;
+  min-width: 250px;
+  background-color: #2f2f2f;
+  padding: 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#drop-area {
+  border: 2px dashed #555;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+#drop-area.dragover {
+  background-color: #333;
+  border-color: #777;
+}
+
+#file-input {
+  display: none;
+}
+
+.image-preview-container {
+  margin-top: 1rem;
+  display: none; /* Oculto hasta que haya una imagen */
+  max-height: 500px;
+}
+
+#image-preview {
+  max-width: 100%;
+  display: block;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+}
+
+label {
+  font-weight: 500;
+  color: #ccc;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 4px;
+  border: 1px solid #555;
+  background-color: #333;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.button-group button,
+#download-button {
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.25s;
+  background-color: #444;
+}
+
+.button-group button:hover,
+#download-button:hover {
+  border-color: #646cff;
+}
+
+.button-group button.active {
+  background-color: #646cff;
+  color: white;
+}
+
+.drop-zone-secondary {
+  border: 2px dashed #555;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  margin-bottom: 1.5rem;
+}
+
+.drop-zone-secondary.dragover {
+  background-color: #333;
+  border-color: #777;
+}
+
+#download-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.dimension-inputs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dimension-inputs input {
+  width: 100%;
+}
+
+small {
+  color: #999;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}

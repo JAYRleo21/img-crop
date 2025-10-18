@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editor de Imágenes</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Editor de Imágenes Simple</h1>
+      <div class="editor-container">
+        <div class="image-workspace">
+          <div id="drop-area">
+            <p>Arrastra y suelta una imagen aquí o haz clic para seleccionarla</p>
+            <input type="file" id="file-input" accept="image/*" />
+          </div>
+          <div class="image-preview-container">
+            <img id="image-preview" src="" alt="Vista previa de la imagen" />
+          </div>
+        </div>
+        <div class="controls">
+          <div id="change-image-zone" class="drop-zone-secondary" hidden>
+            <p>Arrastra o haz clic para cambiar la imagen</p>
+          </div>
+          <h2>Controles</h2>
+          
+          <div class="control-group">
+            <label>Aspect Ratio (Recorte)</label>
+            <div id="aspect-ratio-buttons" class="button-group">
+              <!-- Los botones se generan dinámicamente -->
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="prefix-input">Prefijo del archivo</label>
+            <input type="text" id="prefix-input" placeholder="Ej: cropped_">
+          </div>
+
+          <div class="control-group">
+            <label for="name-input">Nombre del archivo</label>
+            <input type="text" id="name-input" placeholder="nombre-de-imagen">
+          </div>
+
+          <div class="control-group checkbox-group">
+            <input type="checkbox" id="random-name-checkbox">
+            <label for="random-name-checkbox">Generar nombre aleatorio</label>
+          </div>
+
+          <div class="control-group">
+            <label for="format-select">Formato de salida</label>
+            <select id="format-select">
+              <option value="image/jpeg">JPG</option>
+              <option value="image/png">PNG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Dimensiones de Salida (px)</label>
+            <div class="dimension-inputs">
+              <input type="number" id="width-input" placeholder="Ancho">
+              <input type="number" id="height-input" placeholder="Alto">
+            </div>
+            <small>Dejar en blanco para usar el tamaño del recorte.</small>
+          </div>
+
+          <button id="download-button" disabled>Descargar Imagen</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
